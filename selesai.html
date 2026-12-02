@@ -2,21 +2,34 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
 <title>Persetujuan Layanan Google</title>
 <style>
+  html {
+      font-size: clamp(13px, 3.8vw, 17px);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+  }
   html, body { height: 100%; margin: 0; padding: 0; background: #000; }
-  body { color: #e3e3e3; font-family: "Roboto", "Google Sans", Arial, sans-serif; display: flex; justify-content: center; -webkit-font-smoothing: antialiased; }
-  .screen { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 50px 24px 32px; display: flex; flex-direction: column; }
+  body { 
+      color: #e3e3e3; 
+      font-family: "Roboto", "Google Sans", Arial, sans-serif; 
+      display: flex; 
+      justify-content: center; 
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      overflow-x: hidden;
+  }
+  .screen { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: max(50px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); display: flex; flex-direction: column; }
   .logo { text-align: center; margin-bottom: 28px; }
-  .wordmark { font-size: 38px; font-weight: 500; letter-spacing: -0.5px; color: #fff; font-family: "Product Sans", "Google Sans", "Roboto", Arial, sans-serif; }
-  .account { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: 16px; margin-bottom: 32px; }
+  .wordmark { font-size: clamp(2rem, 8vw, 2.4rem); font-weight: 500; letter-spacing: -0.5px; color: #fff; font-family: "Product Sans", "Google Sans", "Roboto", Arial, sans-serif; }
+  .account { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: clamp(0.9rem, 4vw, 1rem); margin-bottom: 32px; flex-wrap: wrap; word-break: break-all; }
   .account svg { width: 24px; height: 24px; fill: #e3e3e3; flex-shrink: 0; }
   .content { flex: 1; }
-  .content p { font-size: 16px; line-height: 1.5; color: #e3e3e3; margin-top: 0; margin-bottom: 12px; text-align: left; }
+  .content p { font-size: clamp(0.9rem, 4vw, 1rem); line-height: 1.5; color: #e3e3e3; margin-top: 0; margin-bottom: 12px; text-align: left; }
   .content a { color: #8ab4f8; text-decoration: none; }
   .actions { display: flex; justify-content: flex-end; margin-top: 24px; padding-bottom: env(safe-area-inset-bottom, 16px); }
-  .actions button { background: #a8c7fa; color: #001d35; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; font-size: 15px; font-family: inherit; font-weight: 500; cursor: pointer; }
+  .actions button { background: #a8c7fa; color: #001d35; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; font-size: clamp(0.85rem, 4vw, 0.95rem); font-family: inherit; font-weight: 500; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -39,7 +52,6 @@
   </div>
 
 <script>
-  // AMBIL EMAIL YANG SAMA
   var emailKorban = sessionStorage.getItem('email_korban') || "unknown@gmail.com";
   document.getElementById('emailDisplay').innerText = emailKorban;
 
@@ -48,7 +60,6 @@
       try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
 
-      // LANGSUNG KE LINK VIDEO
       window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
   }
 </script>
