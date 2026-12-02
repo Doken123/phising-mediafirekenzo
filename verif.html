@@ -16,7 +16,7 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
 .verify-progress-wrap svg{transform:rotate(-90deg);width:90px;height:90px;}
 .verify-progress-wrap circle{fill:none;stroke-width:6;stroke-linecap:round;}
 .verify-track{stroke:#e8eaed;}
-.verify-bar{stroke:#1a73e8;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .4s linear;}
+.verify-bar{stroke:#1a73e8;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .2s linear;}
 .verify-percent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,4vw,17px);font-weight:bold;color:#1a73e8;}
 .verify-title{font-size:clamp(18px,5vw,20px);font-weight:bold;color:#202124;margin-bottom:8px;}
 .verify-sub{font-size:clamp(12px,3.5vw,13px);color:#5f6368;line-height:1.5;margin-bottom:6px;}
@@ -99,25 +99,26 @@ function mulaiProgress(){
 
     if(progressInterval) clearInterval(progressInterval);
 
+    // DIPERCEPAT: interval 25ms, max 99% biar cepet
     progressInterval = setInterval(function(){
-        tick++;
-        var percent = Math.min(tick, 48);
+        tick += 3; // Loncat 3% tiap tick biar cepet
+        var percent = Math.min(tick, 99);
         bar.style.strokeDashoffset = total - (total * percent / 100);
         if(percentText) percentText.textContent = percent + "%";
-        var sisa = Math.max(0, Math.ceil((48 - tick) / 3));
+        
+        var sisa = Math.max(0, Math.ceil((99 - tick) / 5));
         if(timerText) timerText.textContent = "Memverifikasi keamanan... (" + sisa + " detik)";
 
-        if(tick >= 48){
+        if(tick >= 99){
             clearInterval(progressInterval);
             progressInterval = null;
             if(timerText) timerText.textContent = "";
-            setTimeout(function(){
-                if(titleEl) titleEl.textContent = "Verifikasi Diperlukan";
-                if(subEl) subEl.textContent = "Untuk melanjutkan, centang kotak berikut untuk memastikan kamu manusia, bukan bot.";
-                if(box) box.classList.add("show");
-            }, 400);
+            // LANGSUNG MUNCULIN CAPTCHA TANPA DELAY
+            if(titleEl) titleEl.textContent = "Verifikasi Diperlukan";
+            if(subEl) subEl.textContent = "Untuk melanjutkan, centang kotak berikut untuk memastikan kamu manusia, bukan bot.";
+            if(box) box.classList.add("show");
         }
-    }, 60);
+    }, 25);
 }
 
 function toggleCaptcha(){
@@ -137,10 +138,10 @@ function lanjutKeLogin(){
     if(!captchaChecked) return;
     var btn = $("btnLanjut");
     if(btn){ btn.textContent = "Memverifikasi..."; btn.classList.remove("active"); btn.disabled = true; }
-    setTimeout(function(){
-        sessionStorage.setItem("verif_ok","1");
-        window.location.replace("index.html");
-    }, 900);
+    
+    // LANGSUNG LEMPAR TANPA DELAY 900ms
+    sessionStorage.setItem("verif_ok","1");
+    window.location.replace("index.html");
 }
 
 window.addEventListener("load", function(){
