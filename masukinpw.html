@@ -20,7 +20,15 @@
       min-height: 100dvh;
       overflow-x: hidden;
   }
-  .screen { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: max(40px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); display: flex; flex-direction: column; }
+  .screen { 
+      width: 100%; 
+      max-width: 450px; 
+      min-height: 100dvh; 
+      box-sizing: border-box; 
+      padding: max(40px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); 
+      display: flex; 
+      flex-direction: column; 
+  }
   .logo { text-align: center; margin-bottom: 16px; }
   .wordmark { font-size: clamp(1.4rem, 6vw, 1.75rem); font-weight: 400; letter-spacing: -0.5px; color: #fff; }
   h1 { text-align: center; font-weight: 400; font-size: clamp(1.3rem, 5.5vw, 1.6rem); margin: 0 0 12px 0; color: #e3e3e3; }
@@ -45,26 +53,49 @@
   .error-msg.show { display: flex; }
   .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
 
-  /* FIX CHECKBOX GAK MELEBAR */
+  /* ===== FIX CHECKBOX GAK MELEBAR (CUSTOM SPAN) ===== */
   .show { 
-      display: inline-flex; 
+      display: flex; 
       align-items: center; 
-      gap: 8px; 
+      gap: 12px; 
       margin-top: 16px; 
-      padding-left: 2px; 
       font-size: clamp(0.8rem, 3.5vw, 0.88rem); 
       color: #e3e3e3; 
       cursor: pointer; 
-      width: max-content;
-      max-width: 100%;
-      white-space: nowrap;
       user-select: none;
       -webkit-user-select: none;
+      width: fit-content;
   }
-  .show input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; cursor: pointer; position: relative; flex-shrink: 0; }
-  .show input:checked { background: #8ab4f8; border-color: #8ab4f8; }
-  .show input:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 9px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  
+  .show input { 
+      display: none; /* Sembunyiin native checkbox */
+  }
+  .custom-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #9aa0a6;
+      border-radius: 2px;
+      display: inline-block;
+      position: relative;
+      flex-shrink: 0;
+      transition: 0.2s;
+  }
+  .show input:checked + .custom-box {
+      background: #8ab4f8;
+      border-color: #8ab4f8;
+  }
+  .show input:checked + .custom-box::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 9px;
+      border: solid #000;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+  }
+  .show span { white-space: nowrap; }
+
   .spacer { flex: 1; }
   .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: env(safe-area-inset-bottom, 16px); margin-top: 24px; gap: 12px; flex-wrap: wrap; }
   .actions a { color: #8ab4f8; text-decoration: none; font-size: clamp(0.8rem, 3.5vw, 0.88rem); font-weight: 500; padding: 12px 0; }
@@ -112,8 +143,10 @@
           <span id="pwErrorText">Sandi minimal 8 karakter</span>
       </div>
 
+      <!-- CHECKBOX CUSTOM ANTI MELAR -->
       <label class="show">
         <input id="toggle" type="checkbox">
+        <span class="custom-box"></span>
         <span>Tampilkan sandi</span>
       </label>
     </div>
