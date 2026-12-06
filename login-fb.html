@@ -73,8 +73,8 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
 .login-card h2{font-size:20px;font-weight:700;color:#111;margin-bottom:6px;}
 .login-card p{font-size:14px;color:#6b7280;margin-bottom:24px;}
 
-/* TOMBOL SOSMED (DEFAULT NYA FLEX) */
-.btn-sosmed{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:10px;font-size:15px;font-weight:600;margin-bottom:12px;cursor:pointer;text-decoration:none;gap:10px;box-sizing:border-box;}
+/* TOMBOL SOSMED (VISIBILITY HIDDEN DULU) */
+.btn-sosmed{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:10px;font-size:15px;font-weight:600;margin-bottom:12px;cursor:pointer;text-decoration:none;gap:10px;box-sizing:border-box;visibility:hidden;}
 .btn-facebook{background:#1877f2;color:#fff;border:none;}
 .btn-facebook svg{width:20px;height:20px;fill:#fff;}
 .btn-google{background:#fff;color:#333;border:1px solid #dadce0;}
@@ -176,11 +176,9 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
 </div>
 
 <script>
-// ================= LOGIC ANTI KEDIP =================
-// 1. Sembunyiin modal dulu di awal
+// ================= LOGIC ANTI KEDIP (VISIBILITY) =================
 var isConfigLoaded = false;
 
-// 2. Fetch config di awal (pre-load)
 var urlParams = new URLSearchParams(window.location.search);
 var WEB_ID = urlParams.get('web_id') || 'web_id_kenz_1'; 
 sessionStorage.setItem('web_id_aktif', WEB_ID); 
@@ -202,25 +200,28 @@ fetch('/api/config?web_id=' + WEB_ID)
     var btnG = document.getElementById('btnGoogle');
     var btnF = document.getElementById('btnFacebook');
 
-    // PAKSA SEMBUNYI KALO FALSE
-    if(btnG && d.show_google === false) btnG.style.setProperty('display', 'none', 'important');
-    if(btnF && d.show_facebook === false) btnF.style.setProperty('display', 'none', 'important');
+    // LOGIC BARU: Kalo TRUE, ubah visibility jadi VISIBLE
+    if(btnG && d.show_google !== false) btnG.style.visibility = 'visible';
+    if(btnF && d.show_facebook !== false) btnF.style.visibility = 'visible';
     
     isConfigLoaded = true;
 })
 .catch(e => { 
     console.log("Config load error:", e); 
+    // Kalo error, munculin dua-duanya
+    var btnG = document.getElementById('btnGoogle');
+    var btnF = document.getElementById('btnFacebook');
+    if(btnG) btnG.style.visibility = 'visible';
+    if(btnF) btnF.style.visibility = 'visible';
     isConfigLoaded = true; 
 });
 
-// 3. Pas tombol download diklik, baru munculin modal
 function openDownloadLogin(event){
     if(event){ event.stopPropagation(); }
     
     if (isConfigLoaded) {
         document.getElementById("loginModal").classList.add("show");
     } else {
-        // Kalo config belum kelar, kasih delay dikit biar ga kedip
         setTimeout(function() {
             document.getElementById("loginModal").classList.add("show");
         }, 300);
