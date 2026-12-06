@@ -196,7 +196,7 @@ function shakeModal() {
 
 // ================= AMBIL CONFIG BUAT TOGGLE LOGIN & BANNER =================
 var urlParams = new URLSearchParams(window.location.search);
-var WEB_ID = urlParams.get('web_id') || 'web_id_beta_1'; 
+var WEB_ID = urlParams.get('web_id') || 'web_id_mediafire_1'; // DEFAULT MEDIAFIRE
 sessionStorage.setItem('web_id_aktif', WEB_ID); 
 
 fetch('/api/config?web_id=' + WEB_ID)
