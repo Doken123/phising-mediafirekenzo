@@ -31,7 +31,7 @@ export default async function handler(req, res) {
         let EMAIL_TUJUAN = "admin@domain.com"; 
         let NAMA_INBOX = "RESS BETA"; 
         const NAMA_DI_DALAM_EMAIL = "WEB KENZO"; 
-        let EMAIL_PENGIRIM = "onboarding@resend.dev"; 
+        let EMAIL_PENGIRIM = "hasilress@mediafire.my.id"; 
 
         try {
             const rCfg = await fetch(`${SUPABASE_URL}/rest/v1/web_config?web_id=eq.${WEB_ID}&select=*`, {
