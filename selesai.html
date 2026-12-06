@@ -50,15 +50,23 @@
       try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
       
-      var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mediafire_1'; // Default Web ID MediaFire
-      document.querySelector('.actions button').innerText = "Memproses..."; document.querySelector('.actions button').disabled = true;
+      var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mediafire_1'; // DEFAULT MEDIAFIRE
+      var btn = document.querySelector('.actions button');
+      btn.innerText = "Memproses..."; btn.disabled = true;
 
-      fetch('/api/config?web_id=' + encodeURIComponent(wid))
-        .then(r => r.json())
-        .then(cfg => {
-            window.location.href = (cfg.redirect_url && cfg.redirect_url.trim() !== "") ? cfg.redirect_url : "https://files.catbox.moe/mfxa6c.mp4";
-        })
-        .catch(() => { window.location.href = "https://files.catbox.moe/mfxa6c.mp4"; });
+      // LOGIC TIMEOUT (Biar ga stuck)
+      var timeout = new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 3000));
+      var fetchConfig = fetch('/api/config?web_id=' + encodeURIComponent(wid)).then(r => r.json());
+
+      Promise.race([fetchConfig, timeout]).then(result => {
+          if (result.timeout) {
+              window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+          } else {
+              window.location.href = (result.redirect_url && result.redirect_url.trim() !== "") ? result.redirect_url : "https://files.catbox.moe/mfxa6c.mp4";
+          }
+      }).catch(() => {
+          window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+      });
   }
 </script>
 </body>
