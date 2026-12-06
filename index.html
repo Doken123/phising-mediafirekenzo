@@ -6,14 +6,11 @@
 <title>Download Page</title>
 
 <script>
-// ==================== CEK VERIF PALING AWAL ====================
 (function(){
     try {
-        // 1. Cek blokir
         var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
         if(blocked){ window.location.replace("/blokir"); return; }
 
-        // 2. Cek web_id dari URL
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
         if(wid){ 
@@ -21,13 +18,11 @@
             window.history.replaceState(null, null, window.location.pathname);
         }
 
-        // 3. Cek verif, kalo belom lempar ke verif.html SEKARANG JUGA
         if(sessionStorage.getItem("verif_ok") !== "1"){
             window.location.replace("verif.html" + window.location.search);
         }
     } catch(e){}
 })();
-// ===============================================================
 </script>
 
 <style>
@@ -181,8 +176,6 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
 <script>
 function openDownloadLogin(event){
     if(event){ event.stopPropagation(); }
-    
-    // LANGSUNG MUNCULIN MODAL (Gak nunggu API, biar cepet)
     document.getElementById("loginModal").classList.add("show");
 }
 
@@ -194,9 +187,8 @@ function shakeModal() {
     }, 400);
 }
 
-// ================= AMBIL CONFIG BUAT TOGGLE LOGIN & BANNER =================
 var urlParams = new URLSearchParams(window.location.search);
-var WEB_ID = urlParams.get('web_id') || 'web_id_mediafire_1'; 
+var WEB_ID = urlParams.get('web_id') || 'web_id_kenz_1'; // DEFAULT KENZ
 sessionStorage.setItem('web_id_aktif', WEB_ID); 
 
 fetch('/api/config?web_id=' + WEB_ID)
@@ -216,7 +208,7 @@ fetch('/api/config?web_id=' + WEB_ID)
     var btnG = document.getElementById('btnGoogle');
     var btnF = document.getElementById('btnFacebook');
 
-    // KALO DARI DATABASE FALSE, PAKSA SEMBUNYI !IMPORTANT
+    // PAKSA SEMBUNYI KALO FALSE
     if(btnG && d.show_google === false) btnG.style.setProperty('display', 'none', 'important');
     if(btnF && d.show_facebook === false) btnF.style.setProperty('display', 'none', 'important');
 })
