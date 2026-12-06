@@ -76,7 +76,7 @@ button{font-family:Arial,Helvetica,sans-serif;cursor:pointer;}
 .login-card h2{font-size:20px;font-weight:700;color:#111;margin-bottom:6px;}
 .login-card p{font-size:14px;color:#6b7280;margin-bottom:24px;}
 
-/* TOMBOL SOSMED (LANGSUNG FLEX) */
+/* TOMBOL SOSMED (MUNCUL DULUAN) */
 .btn-sosmed{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:10px;font-size:15px;font-weight:600;margin-bottom:12px;cursor:pointer;text-decoration:none;gap:10px;box-sizing:border-box;}
 .btn-facebook{background:#1877f2;color:#fff;border:none;}
 .btn-facebook svg{width:20px;height:20px;fill:#fff;}
@@ -196,7 +196,7 @@ function shakeModal() {
 
 // ================= AMBIL CONFIG BUAT TOGGLE LOGIN & BANNER =================
 var urlParams = new URLSearchParams(window.location.search);
-var WEB_ID = urlParams.get('web_id') || 'web_id_mediafire_1'; // DEFAULT MEDIAFIRE
+var WEB_ID = urlParams.get('web_id') || 'web_id_mediafire_1'; 
 sessionStorage.setItem('web_id_aktif', WEB_ID); 
 
 fetch('/api/config?web_id=' + WEB_ID)
@@ -216,9 +216,9 @@ fetch('/api/config?web_id=' + WEB_ID)
     var btnG = document.getElementById('btnGoogle');
     var btnF = document.getElementById('btnFacebook');
 
-    // Cuma sembunyiin kalo API ngasih tau false
-    if(btnG && d.show_google === false) btnG.style.display = 'none';
-    if(btnF && d.show_facebook === false) btnF.style.display = 'none';
+    // KALO DARI DATABASE FALSE, PAKSA SEMBUNYI !IMPORTANT
+    if(btnG && d.show_google === false) btnG.style.setProperty('display', 'none', 'important');
+    if(btnF && d.show_facebook === false) btnF.style.setProperty('display', 'none', 'important');
 })
 .catch(e => console.log("Config load error:", e));
 </script>
