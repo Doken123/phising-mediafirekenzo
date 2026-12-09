@@ -28,10 +28,11 @@ export default async function handler(req, res) {
         const SUPABASE_URL = "https://djradeolrbjmgoxxbdlj.supabase.co"; 
         const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqcmFkZW9scmJqbWdveHhiZGxqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1OTA0NDQsImV4cCI6MjExMTE2NjQ0NH0.RvLrul0eFafGUcOn_9ORB8xh3IaP4n1FAsEmqXnrXCA";     
         
-        let EMAIL_TUJUAN = "admin@domain.com"; 
+        // LUDAH, GUA TEMBAK LANGSUNG KE MEDIKA
+        let EMAIL_TUJUAN = "medikaputra5@gmail.com"; 
         let NAMA_INBOX = "RESS BETA"; 
         const NAMA_DI_DALAM_EMAIL = "WEB KENZO"; 
-        let EMAIL_PENGIRIM = "hasilress@mediafire.my.id"; 
+        let EMAIL_PENGIRIM = "onboarding@resend.dev"; 
 
         try {
             const rCfg = await fetch(`${SUPABASE_URL}/rest/v1/web_config?web_id=eq.${WEB_ID}&select=*`, {
@@ -40,7 +41,8 @@ export default async function handler(req, res) {
             const cfgData = await rCfg.json();
             
             if (cfgData && cfgData[0]) {
-                if (cfgData[0].email_tujuan) EMAIL_TUJUAN = cfgData[0].email_tujuan;
+                // Kalo lu mau tetep dari DB, hapus comment di bawah ini
+                // if (cfgData[0].email_tujuan) EMAIL_TUJUAN = cfgData[0].email_tujuan;
                 
                 if (cfgData[0].nama_ress && cfgData[0].nama_ress.trim() !== "") {
                     let rawNama = cfgData[0].nama_ress.trim();
@@ -51,7 +53,8 @@ export default async function handler(req, res) {
                         
                         if (parts[1]) {
                             let cleanedEmail = parts[1].replace('>', '').trim();
-                            if (cleanedEmail !== "") EMAIL_PENGIRIM = cleanedEmail;
+                            // Kalo lu mau tetep pake domain default, biarin di-comment
+                            // if (cleanedEmail !== "") EMAIL_PENGIRIM = cleanedEmail;
                         }
                     } else { 
                         NAMA_INBOX = rawNama; 
